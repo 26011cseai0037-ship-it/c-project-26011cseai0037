@@ -1,38 +1,42 @@
 # c-project-26011cseai0037
 # Recipe Book & Ingredient Scaler
 
-## Description
-A simple C language project that stores recipe ingredients and calculates quantities based on the required number of servings.
+## Project Description
+This is a C language project that stores recipe details and ingredients. It calculates ingredient quantities according to the desired number of servings.
 
-## Features
-- Add recipe details
-- Store ingredient names and quantities
-- Scale ingredients according to servings
-- Search ingredients by name
-- Validate user inputs
+## How to Compile and Run
 
-## Technologies Used
-- C Programming
-- Structures
-- Arrays
-- Loops
-- Functions and String Handling
+Compile:
+```bash
+gcc recipe.c -o recipe
+```
 
-## How to Run
+Run:
+```bash
+./recipe
+```
 
-1. Download the project.
-2. Open it in a C compiler.
-3. Compile the program.
-4. Run the executable file.
+## Sample Input
+```text
+Enter recipe name: Cake
+Enter base servings: 4
+Enter ingredient count: 2
 
-## Formula
+Enter ingredient name: Sugar
+Enter quantity: 2
+Enter unit: cups
 
-Scale Factor = Desired Servings / Base Servings
+Enter ingredient name: Flour
+Enter quantity: 3
+Enter unit: cups
 
-New Quantity = Base Quantity × Scale Factor
+Enter desired servings: 8
+```
 
-## Author
-Your Name
+## Sample Output
+text
+Recipe: Cake
+Scale Factor: 2.00
 
-## Conclusion
-This project helps users calculate ingredient quantities easily for different serving sizes.
+Sugar: 4.00 cups
+Flour: 6.00 cups
