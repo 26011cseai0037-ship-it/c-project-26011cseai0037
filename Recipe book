@@ -16,73 +16,68 @@ struct Recipe {
 
 int main() {
     struct Recipe r;
-    int desiredServings, i, found = 0;
+    int i, desiredServings, found;
     float scaleFactor;
     char searchName[35];
 
-    printf("Enter recipe name: ");
-    scanf(" %[^\n]", r.recipeName);
+    printf("===== Recipe Book & Ingredient Scaler =====\n");
+    printf("Recipe name: ");
+    scanf(" %39[^\n]", r.recipeName);
 
-    printf("Enter base servings: ");
-    scanf("%d", &r.baseServings);
-
-    if (r.baseServings <= 0)
-        return 0;
-
-    printf("Enter ingredient count: ");
-    scanf("%d", &r.ingredientCount);
-
-    if (r.ingredientCount <= 0 || r.ingredientCount > 15)
-        return 0;
-
-    for (i = 0; i < r.ingredientCount; i++) {
-        printf("Enter ingredient name: ");
-        scanf(" %[^\n]", r.items[i].name);
-
-        printf("Enter quantity: ");
-        scanf("%f", &r.items[i].baseQty);
-
-        if (r.items[i].baseQty <= 0)
-            return 0;
-
-        printf("Enter unit: ");
-        scanf("%s", r.items[i].unit);
+    printf("Base servings: ");
+    if (scanf("%d", &r.baseServings) != 1 || r.baseServings <= 0) {
+        printf("Base servings must be greater than 0.\n");
+        return 1;
     }
 
-    printf("Enter desired servings: ");
-    scanf("%d", &desiredServings);
-
-    if (desiredServings <= 0)
-        return 0;
-
-    scaleFactor = (float)desiredServings / r.baseServings;
-
-    printf("\nRecipe: %s\n", r.recipeName);
-    printf("Scale Factor: %.2f\n", scaleFactor);
-
-    for (i = 0; i < r.ingredientCount; i++) {
-        printf("%s: %.2f %s\n",
-        r.items[i].name,
-        r.items[i].baseQty * scaleFactor,
-        r.items[i].unit);
+    printf("Number of ingredients (1-15): ");
+    if (scanf("%d", &r.ingredientCount) != 1 || r.ingredientCount < 1 || r.ingredientCount > 15) {
+        printf("Enter a number from 1 to 15.\n");
+        return 1;
     }
 
-    printf("\nSearch ingredient: ");
-    scanf(" %[^\n]", searchName);
-
     for (i = 0; i < r.ingredientCount; i++) {
-        if (strcmp(r.items[i].name, searchName) == 0) {
-            printf("Found: %s %.2f %s\n",
-            r.items[i].name,
-            r.items[i].baseQty,
-            r.items[i].unit);
-            found = 1;
-            break;
+        printf("\nIngredient %d\n", i + 1);
+        printf("Name: ");
+        scanf(" %34[^\n]", r.items[i].name);
+
+        printf("Unit (g, ml, cup etc.): ");
+        scanf(" %14[^\n]", r.items[i].unit);
+
+        printf("Quantity: ");
+        if (scanf("%f", &r.items[i].baseQty) != 1 || r.items[i].baseQty <= 0) {
+            printf("Quantity must be greater than 0.\n");
+            return 1;
         }
     }
 
-    if (!found)
-        printf("Ingredient not found");
+    printf("Desired servings: ");
+    if (scanf("%d", &desiredServings) != 1 || desiredServings <= 0) {
+        printf("Desired servings must be greater than 0.\n");
+        return 1;
+    }
+
+    scaleFactor = (float)desiredServings / r.baseServings;
+
+    printf("\n%s for %d servings\n", r.recipeName, desiredServings);
+    for (i = 0; i < r.ingredientCount; i++)
+        printf("%s: %.2f %s\n", r.items[i].name,
+               r.items[i].baseQty * scaleFactor, r.items[i].unit);
+
+    printf("Ingredient name to search: ");
+    scanf(" %34[^\n]", searchName);
+
+    found = 0;
+    for (i = 0; i < r.ingredientCount; i++) {
+        if (strcmp(r.items[i].name, searchName) == 0) {
+            printf("Found: %s, %.2f %s for %d servings\n",
+                   r.items[i].name, r.items[i].baseQty,
+                   r.items[i].unit, r.baseServings);
+            found = 1;
+        }
+    }
+    if (found == 0)
+        printf("Ingredient not found.\n");
 
     return 0;
 }
