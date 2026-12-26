@@ -1,0 +1,88 @@
+#include <stdio.h>
+#include <string.h>
+
+struct Ingredient {
+    char name[35];
+    char unit[15];
+    float baseQty;
+};
+
+struct Recipe {
+    char recipeName[40];
+    int baseServings;
+    int ingredientCount;
+    struct Ingredient items[15];
+};
+
+int main() {
+    struct Recipe r;
+    int desiredServings, i, found = 0;
+    float scaleFactor;
+    char searchName[35];
+
+    printf("Enter recipe name: ");
+    scanf(" %[^\n]", r.recipeName);
+
+    printf("Enter base servings: ");
+    scanf("%d", &r.baseServings);
+
+    if (r.baseServings <= 0)
+        return 0;
+
+    printf("Enter ingredient count: ");
+    scanf("%d", &r.ingredientCount);
+
+    if (r.ingredientCount <= 0 || r.ingredientCount > 15)
+        return 0;
+
+    for (i = 0; i < r.ingredientCount; i++) {
+        printf("Enter ingredient name: ");
+        scanf(" %[^\n]", r.items[i].name);
+
+        printf("Enter quantity: ");
+        scanf("%f", &r.items[i].baseQty);
+
+        if (r.items[i].baseQty <= 0)
+            return 0;
+
+        printf("Enter unit: ");
+        scanf("%s", r.items[i].unit);
+    }
+
+    printf("Enter desired servings: ");
+    scanf("%d", &desiredServings);
+
+    if (desiredServings <= 0)
+        return 0;
+
+    scaleFactor = (float)desiredServings / r.baseServings;
+
+    printf("\nRecipe: %s\n", r.recipeName);
+    printf("Scale Factor: %.2f\n", scaleFactor);
+
+    for (i = 0; i < r.ingredientCount; i++) {
+        printf("%s: %.2f %s\n",
+        r.items[i].name,
+        r.items[i].baseQty * scaleFactor,
+        r.items[i].unit);
+    }
+
+    printf("\nSearch ingredient: ");
+    scanf(" %[^\n]", searchName);
+
+    for (i = 0; i < r.ingredientCount; i++) {
+        if (strcmp(r.items[i].name, searchName) == 0) {
+            printf("Found: %s %.2f %s\n",
+            r.items[i].name,
+            r.items[i].baseQty,
+            r.items[i].unit);
+            found = 1;
+            break;
+        }
+    }
+
+    if (!found)
+        printf("Ingredient not found");
+
+    return 0;
+}
